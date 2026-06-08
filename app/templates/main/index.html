@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Inicio — NexusAuth{% endblock %}
+{% block content %}
+
+<div style="text-align:center; padding: 60px 0 40px;">
+    <div style="
+        font-family: 'Orbitron', sans-serif;
+        font-size: 48px;
+        font-weight: 900;
+        color: #00f5ff;
+        letter-spacing: 6px;
+        text-shadow: 0 0 30px rgba(0,245,255,0.4);
+        line-height: 1.1;
+    ">NEXUS<span style="color:#7b2fff;">AUTH</span></div>
+    <p style="margin-top:14px; font-size:16px; color:rgba(0,245,255,0.5); letter-spacing:4px; text-transform:uppercase;">
+        Sistema de Autenticación Seguro
+    </p>
+</div>
+
+{% if current_user.is_authenticated %}
+<div style="
+    max-width: 520px; margin: 0 auto;
+    border: 1px solid rgba(0,255,136,0.3);
+    border-radius: 6px;
+    padding: 32px 36px;
+    background: rgba(0,255,136,0.04);
+    text-align: center;
+">
+    <div style="font-size:36px; margin-bottom:12px;">✦</div>
+    <h3 style="font-family:'Orbitron',sans-serif; font-size:16px; color:#00ff88; letter-spacing:2px;">
+        ACCESO CONCEDIDO
+    </h3>
+    <p style="margin:12px 0 24px; color:rgba(0,245,255,0.6); font-size:15px;">
+        Bienvenido, <strong style="color:#00f5ff;">{{ current_user.username }}</strong>. Sesión activa.
+    </p>
+    <a href="{{ url_for('main.dashboard') }}" class="btn btn-green">Ir al Dashboard</a>
+</div>
+
+{% else %}
+<div style="
+    max-width: 520px; margin: 0 auto;
+    border: 1px solid rgba(0,245,255,0.15);
+    border-radius: 6px;
+    padding: 32px 36px;
+    background: rgba(0,245,255,0.02);
+    text-align: center;
+">
+    <div style="font-size:36px; margin-bottom:12px; color:rgba(0,245,255,0.3);">⬡</div>
+    <h3 style="font-family:'Orbitron',sans-serif; font-size:14px; color:rgba(0,245,255,0.6); letter-spacing:3px;">
+        ACCESO RESTRINGIDO
+    </h3>
+    <p style="margin:12px 0 28px; color:rgba(0,245,255,0.4); font-size:15px;">
+        Identifícate para acceder al sistema.
+    </p>
+    <div style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+        <a href="{{ url_for('auth.login') }}" class="btn">Iniciar Sesión</a>
+        <a href="{{ url_for('auth.register') }}" class="btn btn-purple">Registrarse</a>
+    </div>
+</div>
+{% endif %}
+
+{% endblock %}

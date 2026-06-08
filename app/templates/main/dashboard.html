@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — NexusAuth{% endblock %}
+{% block content %}
+
+<div style="margin-bottom:32px;">
+    <h1 style="font-family:'Orbitron',sans-serif; font-size:22px; color:#00f5ff; letter-spacing:4px; font-weight:700;">
+        PANEL DE CONTROL
+    </h1>
+    <div style="height:1px; background:linear-gradient(90deg, #00f5ff, transparent); margin-top:10px;"></div>
+</div>
+
+<div style="
+    border: 1px solid rgba(0,255,136,0.25);
+    border-radius: 6px;
+    padding: 28px 32px;
+    background: rgba(0,255,136,0.03);
+    margin-bottom: 24px;
+">
+    <p style="color:rgba(0,245,255,0.5); font-size:13px; letter-spacing:3px; text-transform:uppercase; margin-bottom:6px;">Estado</p>
+    <p style="color:#00ff88; font-size:16px; font-weight:600;">✦ Área protegida — Acceso autorizado</p>
+    <p style="color:rgba(0,245,255,0.5); font-size:14px; margin-top:8px;">
+        Solo los usuarios autenticados pueden ver este contenido.
+    </p>
+</div>
+
+<div style="
+    border: 1px solid rgba(0,245,255,0.15);
+    border-radius: 6px;
+    padding: 28px 32px;
+    background: rgba(0,245,255,0.02);
+">
+    <p style="color:rgba(0,245,255,0.5); font-size:13px; letter-spacing:3px; text-transform:uppercase; margin-bottom:20px;">
+        Datos del Usuario
+    </p>
+
+    <table style="width:100%; border-collapse:collapse;">
+        {% for label, value in [('ID', current_user.id), ('Usuario', current_user.username), ('Rol', current_user.role)] %}
+        <tr style="border-bottom: 1px solid rgba(0,245,255,0.08);">
+            <td style="padding:12px 0; color:rgba(0,245,255,0.4); font-size:13px; letter-spacing:2px; text-transform:uppercase; width:30%;">{{ label }}</td>
+            <td style="padding:12px 0; color:#00f5ff; font-size:15px; font-weight:600;">{{ value }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+{% endblock %}
